@@ -7,22 +7,19 @@ local unless the user shares them.
 
 The iOS app uses bundle ID `dev.harborline.vpn` and app group
 `group.dev.harborline.vpn`. Breakwater VPN installs separately from NetBird
-Private and uses its own VPN profile. Check out the Git submodule at the recorded
-revision, run `./build-go-lib.sh` from the checkout root and build the
-`NetBird` Xcode scheme. For App Store distribution, export a signed iOS
-App Store Connect IPA for the app, packet tunnel, and widget under the
-organization that owns the bundle IDs. Set `HARBORLINE_DEVELOPMENT_TEAM` to
-that Apple Developer team ID when archiving. The three targets share the
-same app group. Prepare the Breakwater VPN record and
-review metadata in App Store Connect, then run:
+Private and uses its own VPN profile. The pinned Go core is included in this repository.
+See [Corresponding source](CORRESPONDING-SOURCE.md) for the release revisions.
+
+To build the iOS client on a Mac with Xcode and Go installed, clone this repository
+and run these commands from its root.
 
 ```sh
-fastlane ios submit ipa:/path/to/Harborline.ipa version:0.4.4 build:146
+./build-go-lib.sh dev-3727fb7
+open NetBird.xcodeproj
 ```
 
-The lane reads `APP_STORE_CONNECT_KEY_ID`, `APP_STORE_CONNECT_ISSUER_ID`, and
-`APP_STORE_CONNECT_P8` from the environment. It submits for review with manual
-release after approval.
+Build the `NetBird` scheme. Installing on a physical device requires provisioning
+for the app, packet tunnel, and widget, including their shared app group.
 
 The [NetBird iOS client](https://github.com/netbirdio/ios-client) is the upstream
 project. Its original authors retain their copyright. This modified client is

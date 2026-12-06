@@ -60,7 +60,7 @@ struct AboutView: View {
                 }
                 Link("Terms of use", destination: URL(string: "https://theharborline.co/terms")!)
                 Link("Support", destination: URL(string: "https://theharborline.co/support")!)
-                Link("Breakwater VPN corresponding source", destination: URL(string: "https://github.com/aloewright/harborline-vpn-source")!)
+                Link("Breakwater VPN corresponding source", destination: URL(string: "https://github.com/harborline/breakwater")!)
                 Link("Upstream source and attribution", destination: URL(string: "https://github.com/netbirdio/ios-client")!)
             }
 
